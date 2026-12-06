@@ -42,14 +42,10 @@ plugin. Never enter a bare `suno` installation command expecting this Ace adapte
 Run `hermes tools` to inspect and disable any other selected service, then start a
 new session. Installing the package and selecting a service are separate steps.
 The native Image Generation backend has its own switch; see the Nano Banana guide.
-Hermes's maintainer [requires one catalog entry for this product line](https://github.com/NousResearch/hermes-agent/pull/135239#issuecomment-6096145033),
-with per-service selection through toolsets. We keep one transport/schema source
-and service-specific guides instead of duplicate standalone catalog entries.
-
-For a source-only Git install registering just one service, see
-[generated single-service profiles](docs/source-profiles.md). These variants share
-this canonical transport and operation contract, use distinct tool names, and do
-not add official catalog entries. Choose one enabled integration per service.
+Enable only the services you need from this package. For Suno, run
+`hermes tools enable acedatacloud-suno` and use `acedatacloud_suno_generate`
+to create music or `acedatacloud_suno_task` to check its task ID.
+Chat models are available through the separate [Ace Data Cloud model provider](https://github.com/AceDataCloud/ModelProviderHermes).
 
 ![Edited preview of the Hermes model picker with Ace; not an actual runtime screenshot](assets/tutorial/hermes-model-picker-preview.png)
 
@@ -116,25 +112,6 @@ Source releases and catalog SHA updates are published separately. Catalog presen
 installation and enabling toolsets are separate steps. This plugin does not modify
 your toolset preferences or approval settings.
 
-If you installed earlier standalone Ace media candidates, remove or disable them
-before enabling this plugin to avoid duplicate service integrations.
-Keep the separate `acedatacloud` model provider. No tools are overridden and no
-other plugin or credential store is modified automatically.
-
-## Upgrade from v1.0.0
-
-Version **2.0.0** standardizes all 32 tool names on `acedatacloud_` and all
-17 service toolsets on `acedatacloud-`. This changes the public identifiers:
-for example, `acedata_veo_generate` becomes `acedatacloud_veo_generate`, and
-`acedata-veo` becomes `acedatacloud-veo`. The old names are not registered as aliases.
-
-After updating the pinned plugin version, run `hermes tools`, reselect your desired
-service toolsets and start a new session. Update saved prompts and explicit tool
-references. Existing task IDs still work with the renamed task tools; no new
-media generation is needed. The plugin name, API key and native image-provider ID
-remain the same. Roll back by pinning the previous version and reselecting its
-service toolsets.
-
 ## Services
 
 The [service schemas](services/) define the supported inputs and defaults.
@@ -168,7 +145,7 @@ Hailuo and Luma require plugin **2.2.0** or later. Run `hermes plugins info aced
 
 Each of the 18 media services also has its own `acedatacloud_<service>_task` tool in
 the same toolset (hyphens become underscores). Google Search and Face return
-synchronous structured results. Release 2.3.0 declares 40 tools. In the Nano Banana toolset, choose `nano-banana-2.1` for generation or supply `image_urls` for reference editing. The native Image Generation backend still uses Nano Banana 2 Lite.
+synchronous structured results. Release 2.3.1 declares 40 tools. In the Nano Banana toolset, choose `nano-banana-2.1` for generation or supply `image_urls` for reference editing. The native Image Generation backend still uses Nano Banana 2 Lite.
 
 Example for `acedatacloud_nano_banana_generate`:
 

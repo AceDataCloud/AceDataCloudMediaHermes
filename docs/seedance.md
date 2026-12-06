@@ -145,4 +145,4 @@ registration evidence, not a new paid Seedance generation.
 - **Cost questions:** [current pricing](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) and your actual package rate/
   billing records are authoritative. No fixed USD or free-credit guarantee is made.
 
-[All Hermes media services](../README.md#services) · [Model provider](https://github.com/AceDataCloud/AceDataCloudModelProviderHermes)
+[All Hermes media services](../README.md#services) · [Model provider](https://github.com/AceDataCloud/ModelProviderHermes)

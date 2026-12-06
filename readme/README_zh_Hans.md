@@ -6,14 +6,14 @@
 
 ## 1. 从官方目录找服务并安装
 
-打开[Hermes官方Ace媒体插件页](https://hermes-agent.nousresearch.com/docs/plugins/acedatacloud-media)，或搜索Suno、Seedance、Happy Horse、GPT Image、Nano Banana。核对维护者**AceDataCloud**。这是一个媒体安装包。源码 2.3.0 提供 20 个独立服务开关、40 个工具。官方[要求一产品线只有一个目录项](https://github.com/NousResearch/hermes-agent/pull/135239#issuecomment-6096145033)，各项可在包内独立启用。
+打开[Hermes官方Ace媒体插件页](https://hermes-agent.nousresearch.com/docs/plugins/acedatacloud-media)，或搜索Suno、Seedance、Happy Horse、GPT Image、Nano Banana。核对维护者**AceDataCloud**。这是一个媒体安装包。源码 2.3.1 提供 20 个独立服务开关、40 个工具。官方[要求一产品线只有一个目录项](https://github.com/NousResearch/hermes-agent/pull/135239#issuecomment-6096145033)，各项可在包内独立启用。
 
 ```sh
 hermes plugins search "Suno"
 hermes plugins install acedatacloud-media --enable
 ```
 
-最低Hermes0.21.6，本仓库版本 2.3.0；官方目录独立固定审核commit，请以目录当前版本与SHA为准。官方网页品牌搜索已于2026-10-18更新；已有profile缓存可能保留6小时。
+最低Hermes0.21.6，本仓库版本 2.3.1；官方目录独立固定审核commit，请以目录当前版本与SHA为准。官方网页品牌搜索已于2026-10-18更新；已有profile缓存可能保留6小时。
 
 Hailuo 和 Luma 需要 2.2.0 或以上。用 `hermes plugins info acedatacloud-media` 核对目录版本，然后按需启用对应工具集。
 
@@ -87,14 +87,13 @@ hermes tools
 - 认证/额度失败：检查Token原文、服务权限、生成/查询API白名单、有效期、限额和余额；chat-only Key不能生成媒体。
 - pending或查询失败：保留原任务ID，不自动重发。
 - 服务schema决定支持输入，不宣称覆盖该服务全部高级能力；只发固定HTTPS API，不跨origin转发凭据，不安装运行时依赖或后台重试生成。
-- v1升级到v2后所有工具名前缀为`acedatacloud_`、toolsets为`acedatacloud-`，旧名不作别名；重选服务并开新会话，既有task ID继续可查。
 - [当前价格](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)与账户实际package/账单为准，不复制历史USD价。
 
-本中文指南及五项中英服务指引随源码版本2.0.2提供。GitHub源码发布与官方目录审核pin分开；按名称安装仍取目录当前固定commit，只有目录采用此版本后用户才会获得新稿。升级前检查目录版本/SHA，再运行`hermes plugins update acedatacloud-media`，复查服务选择并开始新会话。0.21.6/0.22.2免费安装/schema证据、历史生成和账单分别记录；本文没有发新付费请求。
+按目录名安装会使用 Hermes 已审核的版本。用 `hermes plugins info acedatacloud-media` 查看目录版本，使用 `hermes plugins update acedatacloud-media` 更新已有目录安装。
 
-## 单服务 Git 源码变体
+## 使用具体服务
 
-如需一次 Git 安装只注册一个服务，参见[统一生成的单服务源码变体](../docs/source-profiles.md)。变体复用本仓唯一维护的 transport 和操作契约，使用可区分的工具名称；不会新增官方目录条目。相同服务只启用一种集成，避免重复生成。
+例如，运行 `hermes tools enable acedatacloud-suno` 启用 Suno，用 `acedatacloud_suno_generate` 创作音乐，用 `acedatacloud_suno_task` 查询任务。聊天模型通过单独的 [Ace Data Cloud 模型供应商](https://github.com/AceDataCloud/ModelProviderHermes)提供。
 
 Google Search 支持网页、图片、新闻、地图、地点、视频，可用 `type` 选择。Nano Banana 工具可选 `nano-banana-2.1`，提供 `image_urls` 即为参考图编辑，原生 Image Generation 后端仍用 2 Lite。
 

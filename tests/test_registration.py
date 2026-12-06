@@ -99,8 +99,6 @@ class RegistrationTests(unittest.TestCase):
                     self.assertTrue(result['success'])
 
     def test_nano_native_provider_uses_same_task_client(self):
-        if not any(s['service'] == 'nano-banana' for s in plugin.SERVICES):
-            self.skipTest('No native image provider in this service profile')
         self.assertEqual(len(self.ctx.providers), 1)
         provider = self.ctx.providers[0]
         responses = [{'task_id': 'image-task'}, {'finished_at': 123, 'response': {
@@ -118,9 +116,7 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(request.call_args_list[1].args[0], '/nano-banana/tasks')
 
     def test_hailuo_model_agrees_with_its_reference_before_submitting(self):
-        spec = next((s for s in plugin.SERVICES if s['service'] == 'hailuo'), None)
-        if spec is None:
-            self.skipTest('This source profile does not include hailuo.')
+        spec = next(s for s in plugin.SERVICES if s['service'] == 'hailuo')
         generate = self.ctx.tools[spec['generate_name']]['handler']
         image = 'https://example.com/frame.jpg'
         for args, model in [({}, 'minimax-t2v'), ({'first_image_url': image}, 'minimax-i2v'),
@@ -137,9 +133,7 @@ class RegistrationTests(unittest.TestCase):
                 send.assert_not_called()
 
     def test_luma_passes_both_reference_frames_and_false_options(self):
-        spec = next((s for s in plugin.SERVICES if s['service'] == 'luma'), None)
-        if spec is None:
-            self.skipTest('This source profile does not include luma.')
+        spec = next(s for s in plugin.SERVICES if s['service'] == 'luma')
         generate = self.ctx.tools[spec['generate_name']]['handler']
         args = {'prompt':'Sunset', 'start_image_url':'https://example.com/start.jpg',
                 'end_image_url':'https://example.com/end.jpg', 'enhancement':False, 'loop':False}
@@ -150,9 +144,7 @@ class RegistrationTests(unittest.TestCase):
                              **args, 'async':True}))
 
     def test_acemusic_references_and_partial_failure(self):
-        spec = next((s for s in plugin.SERVICES if s['service'] == 'acemusic'), None)
-        if spec is None:
-            self.skipTest('ACE Music is not in this standalone profile')
+        spec = next(s for s in plugin.SERVICES if s['service'] == 'acemusic')
         generate = self.ctx.tools[spec['generate_name']]['handler']
         retrieve = self.ctx.tools[spec['tool_prefix'] + '_task']['handler']
         with patch.object(plugin.client, 'request', return_value={'task_id': 'job'}) as send:
@@ -169,9 +161,7 @@ class RegistrationTests(unittest.TestCase):
             self.assertEqual(result['status'], 'failed')
 
     def test_acemusic_assets_have_distinct_paid_and_free_operations(self):
-        spec = next((s for s in plugin.SERVICES if s['service'] == 'acemusic'), None)
-        if spec is None:
-            self.skipTest('ACE Music is not in this standalone profile')
+        spec = next(s for s in plugin.SERVICES if s['service'] == 'acemusic')
         prefix = spec['tool_prefix']
         with patch.object(plugin.client, 'request',return_value={'items':[],'count':0}) as send:
             result = json.loads(self.ctx.tools[prefix+'_retrieve_assets']['handler']({'page':2}))
@@ -188,14 +178,13 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(manifest['requires_env'], ['ACEDATACLOUD_API_KEY'])
         for name, entry in self.ctx.tools.items():
             self.assertTrue(name.startswith('acedatacloud_'), name)
+            self.assertFalse(name.startswith('acedatacloud_single_'), name)
             self.assertTrue(entry['toolset'].startswith('acedatacloud-'), entry['toolset'])
             self.assertEqual(entry['requires_env'], ['ACEDATACLOUD_API_KEY'])
             self.assertNotIn('override', entry)
 
     def test_invalid_reference_inputs_never_submit(self):
-        spec = next((s for s in plugin.SERVICES if s['service'] == 'nano-banana'), None)
-        if spec is None:
-            self.skipTest('No Nano Banana in this service profile')
+        spec = next(s for s in plugin.SERVICES if s['service'] == 'nano-banana')
         oversized = 'https://example.com/' + 'a' * 2048
         for url in [oversized, 'https://example.com:bad/image', 'https://example.com/a\nb']:
             with self.subTest(url=url[:50]), patch.object(plugin.client, 'request') as request:

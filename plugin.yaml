@@ -1,6 +1,6 @@
 {
   "name": "acedatacloud-media",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "ACE Music, Suno, Seedance, HappyHorse (Happy Horse), GPT Image, Nano Banana, Hailuo and Luma by Ace Data Cloud; 20 selectable service toolsets and a Nano Banana image_generate backend. Each generate call spends Ace Data Cloud credits on your ACEDATACLOUD_API_KEY with no Hermes approval prompt; the model can choose costly options (pro models, 4K, up to 4 images), and prompts and reference URLs go to api.acedata.cloud. Google Search and face analysis also spend Credits.",
   "author": "AceDataCloud",
   "requires_hermes": ">=0.21.6",

@@ -16,9 +16,7 @@ SPEC = SPECS[0]
 
 class AceMusicAssetContracts(unittest.TestCase):
     def test_scoped_asset_reads_and_paired_generation(self):
-        spec = json.loads((ROOT / "services/acemusic.json").read_text()) if (ROOT / "services/acemusic.json").exists() else None
-        if spec is None:
-            self.skipTest("ACE Music is not part of this distribution")
+        spec = json.loads((ROOT / "services/acemusic.json").read_text())
         native = client.MediaClient(spec)
         with patch.object(client,"request",return_value={"items":[],"count":0}) as send:
             self.assertEqual(native.retrieve_assets({"page":2}),{"items":[],"count":0})

@@ -2,7 +2,7 @@
 
 安装媒体插件源码，使用 `hermes tools enable acedatacloud-acemusic` 启用。
 
-登录[应用列表](https://platform.acedata.cloud/console/applications)，打开**通用应用**。点击 **API KEY** 旁的复制按钮。
+登录[应用列表](https://platform.acedata.cloud/console/applications)，打开**通用应用**。如果卡片上还没有密钥，先点 **Create API Key（创建 API Key）**，然后复制卡片上的密钥。
 
 ![获取 Ace Data Cloud API Key](https://cdn.acedata.cloud/dvc3cg.jpg)
 

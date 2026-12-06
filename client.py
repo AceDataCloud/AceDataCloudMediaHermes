@@ -19,6 +19,10 @@ DONE = {'complete', 'completed', 'succeeded', 'succeed', 'success', 'finished'}
 FAILED = {'failed', 'error', 'cancelled', 'canceled', 'rejected'}
 MEDIA_KEYS = {'image_url', 'audio_url', 'video_url', 'file_url', 'raw_image_url', 'url'}
 OUTPUT_KEYS = MEDIA_KEYS | {'id', 'task_id', 'state', 'status', 'title', 'duration', 'width', 'height', 'format', 'model', 'lyric', 'text', 'data', 'content', 'success', 'images', 'videos', 'audios', 'items', 'organic', 'news', 'places', 'maps', 'link', 'snippet', 'position', 'date', 'source', 'imageUrl', 'thumbnailUrl', 'imageWidth', 'imageHeight', 'address', 'rating', 'ratingCount', 'latitude', 'longitude', 'face_model_version', 'face_shape_set', 'image_height', 'image_width', 'face_profile', 'left_eye', 'right_eye', 'left_eyebrow', 'right_eyebrow', 'mouth', 'nose', 'left_pupil', 'right_pupil', 'x', 'y'}
+SEARCH_RESULT_KEYS = {
+    'search': ('organic',), 'news': ('news',), 'images': ('images',),
+    'maps': ('places', 'maps'), 'places': ('places',), 'videos': ('videos',),
+}
 OUTPUT_KEYS |= {'task', 'image_id', 'progress', 'raw_image_height', 'raw_image_width', 'resolution', 'ratio'}
 
 
@@ -255,8 +259,11 @@ class MediaClient:
         result = normalize(request(self.spec['generate_path'], body, headers=headers), synchronous=not self.spec.get('task_path'))
         if result['status'] == 'succeeded' and self.spec['service'] in {'google-search', 'face'}:
             data = result['data'].get('data', result['data'])
-            expected = {'organic', 'news'} if self.spec['service'] == 'google-search' else {'face_shape_set', 'image_width', 'image_height'}
-            if not isinstance(data, dict) or not expected.intersection(data):
+            if self.spec['service'] == 'google-search':
+                valid = isinstance(data, dict) and any(isinstance(data.get(key), list) for key in SEARCH_RESULT_KEYS[body['type']])
+            else:
+                valid = isinstance(data, dict) and bool({'face_shape_set', 'image_width', 'image_height'}.intersection(data))
+            if not valid:
                 raise ApiError('invalid_response', 'The synchronous response is missing its documented result fields. Check the request trace before retrying.')
         return self.check_media(result)
 

@@ -155,7 +155,7 @@ imply every advanced action or option from the broader APIs/Dify integrations.
 | `acedatacloud-seedream` | Seedream 5.0 Lite image generation | `acedatacloud_seedream_generate` |
 | `acedatacloud-happyhorse` | Happy Horse text-to-video | `acedatacloud_happyhorse_generate` |
 | `acedatacloud-qwen-image` | Qwen Image 3.0 generation | `acedatacloud_qwen_image_generate` |
-| `acedatacloud-google-search` | Google web/news results with links and snippets | `acedatacloud_google_search_search` |
+| `acedatacloud-google-search` | Google web, images, news, maps, places and video results | `acedatacloud_google_search_search` |
 | `acedatacloud-grok` | Grok Imagine fast video | `acedatacloud_grok_generate` |
 | `acedatacloud-face` | Face landmarks in an HTTPS image | `acedatacloud_face_analyze` |
 | `acedatacloud-midjourney` | Midjourney image generation | `acedatacloud_midjourney_generate` |
@@ -170,7 +170,7 @@ Hailuo and Luma require plugin **2.2.0** or later. Run `hermes plugins info aced
 
 Each of the 18 media services also has its own `acedatacloud_<service>_task` tool in
 the same toolset (hyphens become underscores). Google Search and Face return
-synchronous structured results. The source manifest declares all 38 tools.
+synchronous structured results. Release 2.3.0 declares 40 tools. In the Nano Banana toolset, choose `nano-banana-2.1` for generation or supply `image_urls` for reference editing. The native Image Generation backend still uses Nano Banana 2 Lite.
 
 Example for `acedatacloud_nano_banana_generate`:
 

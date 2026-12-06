@@ -42,11 +42,9 @@ service package, a paid run or default bundling. [Image provenance](../assets/tu
 
 ![Copy an application API Key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![Create an optional dedicated token and review restrictions](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
-These are real, redacted Ace console screenshots reused from the Suno Dify guide
+This is a real, redacted Ace console screenshot reused from the Suno Dify guide
 at source commit `8d3d03570e73324220f111f7fe343da0792a8071`, reviewed 2026-10-18.
-They show Ace account/key steps, not a Hermes screen or a trial-credit promise.
+It shows Ace account/key steps, not a Hermes screen or a trial-credit promise.
 
 ## 3. Put the token in Hermes and select this service
 

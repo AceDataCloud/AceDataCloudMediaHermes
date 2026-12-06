@@ -29,9 +29,7 @@ hermes plugins install acedatacloud-media --enable
 
 ![复制API Key或打开Manage Keys的真实脱敏控制台截图](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![创建专用Token并检查限制的真实控制台截图](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
-两张图来自固定SunoDify源提交`8d3d035...`，已脱敏，2026-10-18核对。它们展示Ace账户界面，图片中的Dify名称只是原示例，不是Hermes填写位置或免费额度证明。
+上图来自固定SunoDify源提交`8d3d035...`，已脱敏，2026-10-18核对。它展示Ace账户界面，凭据请填入 Hermes 的配置项。
 
 ## 3. 在Hermes填写Token并只选择需要的服务
 

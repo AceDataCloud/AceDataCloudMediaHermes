@@ -41,6 +41,28 @@ class RegistrationTests(unittest.TestCase):
         self.ctx = Context()
         plugin.register(self.ctx)
 
+    def test_search_modes_and_result_fields(self):
+        handler = self.ctx.tools['acedatacloud_google_search_search']['handler']
+        for mode, key in [('search', 'organic'), ('news', 'news'), ('images', 'images'),
+                          ('maps', 'places'), ('places', 'places'), ('videos', 'videos')]:
+            with self.subTest(mode=mode), patch.object(plugin.client, 'request', return_value={key: []}) as request:
+                result = json.loads(handler({'query': 'museum', 'type': mode}))
+                self.assertTrue(result['success'])
+                self.assertEqual(result['data'][key], [])
+                self.assertEqual(request.call_args.args[1]['type'], mode)
+        with patch.object(plugin.client, 'request', return_value={'organic': []}):
+            result = json.loads(handler({'query': 'museum', 'type': 'videos'}))
+            self.assertEqual(result['error']['code'], 'invalid_response')
+
+    def test_nano_banana_21_generation_and_edit(self):
+        handler = self.ctx.tools['acedatacloud_nano_banana_generate']['handler']
+        for extra, action in [({}, 'generate'), ({'image_urls': ['https://example.org/cube.png']}, 'edit')]:
+            with self.subTest(action=action), patch.object(plugin.client, 'request', return_value={'task_id': 't'}) as request:
+                result = json.loads(handler({'model': 'nano-banana-2.1', 'prompt': 'A cube', **extra}))
+                self.assertEqual(result['task_id'], 't')
+                self.assertEqual(request.call_args.args[1]['action'], action)
+                self.assertEqual(request.call_args.args[1]['model'], 'nano-banana-2.1')
+
     def test_every_registered_handler_routes_its_own_service(self):
         self.assertEqual(len(self.ctx.tools), sum(len(s['tools']) for s in plugin.SERVICES))
         self.assertEqual(len({t['toolset'] for t in self.ctx.tools.values()}), len(plugin.SERVICES))

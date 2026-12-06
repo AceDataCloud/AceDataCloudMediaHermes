@@ -6,14 +6,14 @@
 
 ## 1. 从官方目录找服务并安装
 
-打开[Hermes官方Ace媒体插件页](https://hermes-agent.nousresearch.com/docs/plugins/acedatacloud-media)，或搜索Suno、Seedance、Happy Horse、GPT Image、Nano Banana。核对维护者**AceDataCloud**。这是一个媒体安装包。源码 2.2.0 提供 20 个独立服务开关、38 个工具。官方[要求一产品线只有一个目录项](https://github.com/NousResearch/hermes-agent/pull/135239#issuecomment-6096145033)，各项可在包内独立启用。
+打开[Hermes官方Ace媒体插件页](https://hermes-agent.nousresearch.com/docs/plugins/acedatacloud-media)，或搜索Suno、Seedance、Happy Horse、GPT Image、Nano Banana。核对维护者**AceDataCloud**。这是一个媒体安装包。源码 2.3.0 提供 20 个独立服务开关、40 个工具。官方[要求一产品线只有一个目录项](https://github.com/NousResearch/hermes-agent/pull/135239#issuecomment-6096145033)，各项可在包内独立启用。
 
 ```sh
 hermes plugins search "Suno"
 hermes plugins install acedatacloud-media --enable
 ```
 
-最低Hermes0.21.6，本仓库版本 2.2.0；官方目录独立固定审核commit，请以目录当前版本与SHA为准。官方网页品牌搜索已于2026-10-18更新；已有profile缓存可能保留6小时。
+最低Hermes0.21.6，本仓库版本 2.3.0；官方目录独立固定审核commit，请以目录当前版本与SHA为准。官方网页品牌搜索已于2026-10-18更新；已有profile缓存可能保留6小时。
 
 Hailuo 和 Luma 需要 2.2.0 或以上。用 `hermes plugins info acedatacloud-media` 核对目录版本，然后按需启用对应工具集。
 
@@ -95,5 +95,7 @@ hermes tools
 ## 单服务 Git 源码变体
 
 如需一次 Git 安装只注册一个服务，参见[统一生成的单服务源码变体](../docs/source-profiles.md)。变体复用本仓唯一维护的 transport 和操作契约，使用可区分的工具名称；不会新增官方目录条目。相同服务只启用一种集成，避免重复生成。
+
+Google Search 支持网页、图片、新闻、地图、地点、视频，可用 `type` 选择。Nano Banana 工具可选 `nano-banana-2.1`，提供 `image_urls` 即为参考图编辑，原生 Image Generation 后端仍用 2 Lite。
 
 搜索和人脸分析是同步收费工具，没有任务查询能力；收费操作不自动重试。异步生成使用同一任务ID恢复。

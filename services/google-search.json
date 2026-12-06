@@ -2,7 +2,7 @@
   "service": "google-search",
   "title": "Ace Data Cloud Google Search",
   "kind": "search",
-  "description": "Google web and news search with links and snippets through your Ace Data Cloud account.",
+  "description": "Search Google web pages, images, news, maps, places and videos through your Ace Data Cloud account.",
   "tool_prefix": "acedatacloud_google_search",
   "generate_path": "/serp/google",
   "task_path": null,
@@ -64,7 +64,11 @@
         "type": "string",
         "enum": [
           "search",
-          "news"
+          "images",
+          "news",
+          "maps",
+          "places",
+          "videos"
         ],
         "maxLength": 4000
       }

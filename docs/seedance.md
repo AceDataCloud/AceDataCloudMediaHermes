@@ -30,9 +30,9 @@ service package, a paid run or default bundling. [Image provenance](../assets/tu
 ## 2. Register or sign in and copy an API Token
 
 1. Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen), register or sign in.
-2. Open **General application**; if absent, choose **Initialize General Application**.
+2. Open **General application**.
    Check **Seedance** service access, [current pricing](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) and balance.
-3. Copy the application **API Key**, or choose **Manage Keys → Create** and name a
+3. If the card has no key yet, choose **Create API Key**. Copy the application **API Key**, or choose **Manage Keys → Create** and name a
    dedicated token such as `Hermes Seedance`. A service-specific application key
    can access only its service; a General application key uses your permitted services.
 4. Review expiration, usage limits and Allowed APIs. If using an API allowlist,

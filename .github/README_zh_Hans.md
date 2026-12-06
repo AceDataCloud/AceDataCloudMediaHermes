@@ -38,9 +38,7 @@ Hailuo 和 Luma 需要 2.2.0 或以上。用 `hermes plugins info acedatacloud-m
 
 ![复制API Key或进入Manage Keys的真实脱敏截图](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![创建专用Token并查看限制的真实截图](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
-两图是固定SunoDify源提交中的真实Ace控制台截图，2026-10-18核对，已隐藏凭据。图中Dify教程名称是原示例，不是Hermes界面。
+上图是固定SunoDify源提交中的真实Ace控制台截图，2026-10-18核对，已隐藏凭据。
 
 ## 3. 在Hermes填写并启用所需服务
 

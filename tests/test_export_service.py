@@ -23,7 +23,7 @@ class ExportServiceTests(unittest.TestCase):
                     self.assertEqual(contract[field], source[field])
                 self.assertEqual(files['client.py'], (ROOT / 'client.py').read_bytes())
                 self.assertEqual(len([p for p in files if p.startswith('services/')]), 1)
-                self.assertEqual(len(contract['tools']), 2 if source.get('task_path') else 1)
+                self.assertEqual(len(contract['tools']), len(source['tools']))
                 self.assertFalse(set(contract['tools']) & set(source['tools']))
                 self.assertIn('PLUGIN_SOURCE_REF:', files['.github/workflows/validate.yml'].decode())
                 self.assertIn('ref: ' + 'a' * 40, files['.github/workflows/validate.yml'].decode())

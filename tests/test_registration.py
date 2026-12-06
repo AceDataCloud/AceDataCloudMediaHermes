@@ -146,6 +146,20 @@ class RegistrationTests(unittest.TestCase):
             result = json.loads(retrieve({'task_id': 'job'}))
             self.assertEqual(result['status'], 'failed')
 
+    def test_acemusic_assets_have_distinct_paid_and_free_operations(self):
+        spec = next((s for s in plugin.SERVICES if s['service'] == 'acemusic'), None)
+        if spec is None:
+            self.skipTest('ACE Music is not in this standalone profile')
+        prefix = spec['tool_prefix']
+        with patch.object(plugin.client, 'request',return_value={'items':[],'count':0}) as send:
+            result = json.loads(self.ctx.tools[prefix+'_retrieve_assets']['handler']({'page':2}))
+            self.assertEqual(result,{'items':[],'count':0})
+            send.assert_called_once_with('/acemusic/assets',{'action':'retrieve','page':2})
+        with patch.object(plugin.client,'request',return_value={'task_id':'original'}) as send:
+            result = json.loads(self.ctx.tools[prefix+'_upload_asset']['handler']({'type':'midi','url':'https://example.org/ref.mid'}))
+            self.assertEqual(result['task_id'],'original')
+            send.assert_called_once_with('/acemusic/assets',{'type':'midi','url':'https://example.org/ref.mid','action':'upload','async':True})
+
     def test_manifest_exactly_declares_registered_tools_and_shared_key(self):
         manifest = json.loads((ROOT / 'plugin.yaml').read_text())
         self.assertEqual(set(manifest['provides_tools']), set(self.ctx.tools))

@@ -3,6 +3,8 @@
 Generate instrumental music and retrieve the completed playable audio. This is maintained by **Ace Data Cloud**, uses an **Ace Data Cloud
 account/API Token**, and does not claim to be the service maker's official plugin.
 
+Set the song generation `model` to `chirp-v6.1` for standard V6.1 or `chirp-v6.1-wild` for variations in style and instrumentation.
+
 ## 1. Find and install the official catalog entry
 
 Open [Ace Data Cloud Media in the official Hermes catalog](https://hermes-agent.nousresearch.com/docs/plugins/acedatacloud-media).

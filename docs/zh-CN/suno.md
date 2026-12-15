@@ -4,6 +4,8 @@
 
 纯器乐音乐，完成后取得可播放音频。 本集成由**Ace Data Cloud**维护，使用你自己的**Ace账户和API Token**，不冒充服务原厂官方插件。
 
+在歌曲生成的 `model` 参数中选择 `chirp-v6.1`，或选择 `chirp-v6.1-wild` 探索更多曲风与配器变化。
+
 ## 1. 在官方目录找服务并安装
 
 打开[Hermes官方Ace媒体插件页](https://hermes-agent.nousresearch.com/docs/plugins/acedatacloud-media)，核对维护者**AceDataCloud**。在目录中搜索服务名也能找到这一项。安装名仍是`acedatacloud-media`，不是单独的`suno`包。
